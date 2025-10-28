@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import logo from "@/assets/portus-nexus-logo.png";
 
 const Footer = () => {
   return (
@@ -6,10 +7,9 @@ const Footer = () => {
       <div className="container mx-auto px-6 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="col-span-1 md:col-span-2">
-            <div className="text-2xl font-bold mb-4">
-              <span className="gradient-primary bg-clip-text text-transparent">Portus</span>
-              <span className="text-accent"> Nexus</span>
-            </div>
+            <Link to="/" className="inline-block mb-4">
+              <img src={logo} alt="Portus Nexus" className="h-12 w-auto" />
+            </Link>
             <p className="text-muted-foreground mb-4 max-w-md">
               Your gateway to seamless digital operations. Connecting design, development, and operational excellence.
             </p>

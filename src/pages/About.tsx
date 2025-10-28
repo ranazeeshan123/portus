@@ -60,25 +60,24 @@ const About = () => {
       <section className="py-20 md:py-32 bg-card">
         <div className="container mx-auto px-6">
           <div className="max-w-4xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-16">
-              <div>
-                <h2 className="mb-6">Our Story</h2>
-                <p className="text-lg text-muted-foreground mb-4">
-                  We are the digital sibling of Paritas Nexus, extending the PNX Global commitment to precision, trust, and
-                  reliability into the world of design and technology.
-                </p>
-                <p className="text-lg text-muted-foreground">
-                  Born from a passion for connecting ideas to execution, Portus Nexus bridges the gap between creative vision and
-                  operational excellence.
-                </p>
-              </div>
-              <div className="gradient-primary rounded-2xl p-12 text-primary-foreground">
-                <h3 className="text-3xl font-bold mb-4">Our Mission</h3>
-                <p className="text-lg opacity-90">
-                  To build, design, and operate systems that empower modern businesses to scale smoothly and look exceptional
-                  doing it.
-                </p>
-              </div>
+            <div className="mb-12">
+              <h2 className="mb-6">Our Story</h2>
+              <p className="text-lg text-muted-foreground mb-4">
+                We are the digital sibling of Paritas Nexus, extending the PNX Global commitment to precision, trust, and
+                reliability into the world of design and technology.
+              </p>
+              <p className="text-lg text-muted-foreground mb-8">
+                Born from a passion for connecting ideas to execution, Portus Nexus bridges the gap between creative vision and
+                operational excellence.
+              </p>
+            </div>
+            
+            <div className="border-2 border-accent/20 rounded-2xl p-12">
+              <h3 className="text-3xl font-bold mb-4 gradient-accent bg-clip-text text-transparent">Our Mission</h3>
+              <p className="text-lg text-muted-foreground">
+                To build, design, and operate systems that empower modern businesses to scale smoothly and look exceptional
+                doing it.
+              </p>
             </div>
           </div>
         </div>

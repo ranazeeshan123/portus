@@ -1,6 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
+import logo from "@/assets/portus-nexus-logo.png";
 import { useState } from "react";
 
 const Navigation = () => {
@@ -19,11 +20,8 @@ const Navigation = () => {
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border">
       <div className="container mx-auto px-6">
         <div className="flex items-center justify-between h-20">
-          <Link to="/" className="flex items-center gap-2">
-            <div className="text-2xl font-bold">
-              <span className="gradient-primary bg-clip-text text-transparent">Portus</span>
-              <span className="text-accent"> Nexus</span>
-            </div>
+          <Link to="/" className="flex items-center">
+            <img src={logo} alt="Portus Nexus" className="h-10 w-auto" />
           </Link>
 
           {/* Desktop Navigation */}
