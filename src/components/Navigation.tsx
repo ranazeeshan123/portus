@@ -16,12 +16,20 @@ const Navigation = () => {
 
   const isActive = (path: string) => location.pathname === path;
 
+  const scrollToContact = () => {
+    const contactSection = document.getElementById("contact");
+    if (contactSection) {
+      contactSection.scrollIntoView({ behavior: "smooth" });
+      setIsMenuOpen(false);
+    }
+  };
+
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border">
       <div className="container mx-auto px-6">
         <div className="flex items-center justify-between h-20">
           <Link to="/" className="flex items-center">
-            <img src={logo} alt="Portus Nexus" className="h-10 w-auto" />
+            <img src={logo} alt="Portus Nexus" className="h-28 w-auto" />
           </Link>
 
           {/* Desktop Navigation */}
@@ -37,8 +45,8 @@ const Navigation = () => {
                 {link.name}
               </Link>
             ))}
-            <Button variant="hero" size="lg" asChild>
-              <Link to="/#contact">Let's Connect</Link>
+            <Button variant="hero" size="lg" onClick={scrollToContact}>
+              Let's Connect
             </Button>
           </div>
 
@@ -68,10 +76,8 @@ const Navigation = () => {
                   {link.name}
                 </Link>
               ))}
-              <Button variant="hero" size="lg" className="w-full" asChild>
-                <Link to="/#contact" onClick={() => setIsMenuOpen(false)}>
-                  Let's Connect
-                </Link>
+              <Button variant="hero" size="lg" className="w-full" onClick={scrollToContact}>
+                Let's Connect
               </Button>
             </div>
           </div>

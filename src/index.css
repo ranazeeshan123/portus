@@ -124,3 +124,68 @@ All colors MUST be HSL.
     transition: var(--transition-smooth);
   }
 }
+
+/* Aurora animated background utilities */
+@layer utilities {
+  .aurora-layer {
+    animation: aurora-drift linear infinite alternate;
+    transform-origin: 50% 50%;
+    will-change: transform, opacity, filter;
+  }
+
+  .grid-lines {
+    background-image:
+      linear-gradient(to right, rgba(15, 23, 42, 0.12) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 23, 42, 0.12) 1px, transparent 1px);
+    background-size: 40px 40px, 40px 40px;
+  }
+}
+
+@keyframes aurora-drift {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate3d(2%, -2%, 0) rotate(20deg) scale(1.05);
+  }
+  100% {
+    transform: translate3d(-2%, 2%, 0) rotate(40deg) scale(1);
+  }
+}
+
+/* Scroll-reveal animations */
+@layer utilities {
+  .reveal {
+    opacity: 0;
+    transform: translateY(var(--reveal-distance, 16px));
+    will-change: transform, opacity;
+    transition-property: transform, opacity, filter;
+    transition-duration: var(--reveal-duration, 700ms);
+    transition-delay: var(--reveal-delay, 0ms);
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal[data-reveal="in"] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  .reveal[data-reveal-direction="down"] {
+    transform: translateY(calc(var(--reveal-distance, 16px) * -1));
+  }
+  .reveal[data-reveal-direction="left"] {
+    transform: translateX(var(--reveal-distance, 16px));
+  }
+  .reveal[data-reveal-direction="right"] {
+    transform: translateX(calc(var(--reveal-distance, 16px) * -1));
+  }
+  .reveal[data-reveal-direction="zoom"] {
+    transform: scale(var(--reveal-scale, 0.96));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+}

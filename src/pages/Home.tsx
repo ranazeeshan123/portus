@@ -4,6 +4,9 @@ import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight, Palette, Code2, Cog } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import ContactForm from "@/components/ContactForm";
+import Aurora from "@/components/Aurora";
+import Reveal from "@/components/Reveal";
 
 const Home = () => {
   const services = [
@@ -34,33 +37,44 @@ const Home = () => {
     { step: "04", title: "Deploy & Operate", description: "We keep your digital infrastructure running smoothly." },
   ];
 
+  const scrollToContact = () => {
+    const contactSection = document.getElementById("contact");
+    if (contactSection) {
+      contactSection.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
 
       {/* Hero Section */}
       <section className="relative pt-32 pb-20 md:pt-40 md:pb-32 overflow-hidden">
-        <div className="absolute inset-0 gradient-hero opacity-5"></div>
+        <Aurora variant="home" intensity="bold" />
         <div className="container mx-auto px-6 relative">
           <div className="max-w-4xl mx-auto text-center">
-            <h1 className="mb-6 animate-in fade-in slide-in-from-bottom-4 duration-1000">
-              Your Gateway to Seamless
-              <span className="block gradient-accent bg-clip-text text-transparent">Digital Operations</span>
-            </h1>
-            <p className="text-xl md:text-2xl text-muted-foreground mb-10 max-w-3xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-150">
-              At Portus Nexus, we design, develop, and operate digital systems that help businesses scale with confidence.
-              From concept to code to continuous support — we're your connection between vision and execution.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-300">
-              <Button variant="hero" size="xl" asChild>
-                <Link to="/#contact">
+            <Reveal direction="up" distance={24}>
+              <h1 className="mb-6">
+                Your Gateway to Seamless
+                <span className="block gradient-accent bg-clip-text text-white">Digital Operations</span>
+              </h1>
+            </Reveal>
+            <Reveal direction="up" delay={120} distance={20}>
+              <p className="text-xl md:text-2xl text-muted-foreground mb-10 max-w-3xl mx-auto">
+                At Portus Nexus, we design, develop, and operate digital systems that help businesses scale with confidence.
+                From concept to code to continuous support — we're your connection between vision and execution.
+              </p>
+            </Reveal>
+            <Reveal direction="up" delay={220} distance={20}>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <Button variant="hero" size="xl" onClick={scrollToContact}>
                   Let's Build Together <ArrowRight className="ml-2 h-5 w-5" />
-                </Link>
-              </Button>
-              <Button variant="heroPrimary" size="xl" asChild>
-                <Link to="/services">Explore Our Services</Link>
-              </Button>
-            </div>
+                </Button>
+                <Button variant="heroPrimary" size="xl" asChild>
+                  <Link to="/services">Explore Our Services</Link>
+                </Button>
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -68,32 +82,31 @@ const Home = () => {
       {/* What We Do Section */}
       <section className="py-20 md:py-32 bg-card">
         <div className="container mx-auto px-6">
-          <div className="text-center mb-16">
+          <Reveal className="text-center mb-16" direction="up" distance={20}>
             <h2 className="mb-4">What We Do</h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
               From Vision to Function — We Handle the Flow.
             </p>
-          </div>
+          </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {services.map((service, index) => (
-              <Card
-                key={index}
-                className="border-2 hover:border-accent transition-smooth hover:shadow-lg hover:shadow-accent/10"
-              >
-                <CardContent className="p-8">
-                  <div className="mb-6 w-14 h-14 rounded-lg gradient-accent flex items-center justify-center">
-                    <service.icon className="h-7 w-7 text-accent-foreground" />
-                  </div>
-                  <h3 className="mb-2">{service.title}</h3>
-                  <p className="text-accent font-medium mb-4">{service.subtitle}</p>
-                  <p className="text-muted-foreground">{service.description}</p>
-                </CardContent>
-              </Card>
+              <Reveal key={index} delay={index * 90} direction="up" distance={24}>
+                <Card className="border-2 hover:border-accent transition-smooth hover:shadow-lg hover:shadow-accent/10">
+                  <CardContent className="p-8">
+                    <div className="mb-6 w-14 h-14 rounded-lg gradient-accent flex items-center justify-center">
+                      <service.icon className="h-7 w-7 text-accent-foreground" />
+                    </div>
+                    <h3 className="mb-2">{service.title}</h3>
+                    <p className="text-accent font-medium mb-4">{service.subtitle}</p>
+                    <p className="text-muted-foreground">{service.description}</p>
+                  </CardContent>
+                </Card>
+              </Reveal>
             ))}
           </div>
 
-          <div className="text-center mt-12">
+          <Reveal className="text-center mt-12" direction="up" distance={20}>
             <p className="text-muted-foreground mb-6">
               We bridge the gap between creative design, powerful development, and dependable operations.
             </p>
@@ -102,7 +115,7 @@ const Home = () => {
                 View All Services <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -110,11 +123,13 @@ const Home = () => {
       <section className="py-20 md:py-32">
         <div className="container mx-auto px-6">
           <div className="max-w-4xl mx-auto">
-            <h2 className="mb-4 text-center">Why Portus Nexus</h2>
-            <h3 className="text-center text-muted-foreground mb-16">Where Creativity Meets Structure</h3>
+            <Reveal direction="up" distance={16}>
+              <h2 className="mb-4 text-center">Why Portus Nexus</h2>
+              <h3 className="text-center text-muted-foreground mb-16">Where Creativity Meets Structure</h3>
+            </Reveal>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-              <div className="text-center">
+              <Reveal className="text-center" direction="up" delay={0}>
                 <div className="mb-4 mx-auto w-12 h-12 rounded-full gradient-accent flex items-center justify-center">
                   <span className="text-accent-foreground font-bold text-xl">1</span>
                 </div>
@@ -122,9 +137,9 @@ const Home = () => {
                 <p className="text-muted-foreground text-sm">
                   Every visual element is intentional, every interaction thoughtful.
                 </p>
-              </div>
+              </Reveal>
 
-              <div className="text-center">
+              <Reveal className="text-center" direction="up" delay={90}>
                 <div className="mb-4 mx-auto w-12 h-12 rounded-full gradient-accent flex items-center justify-center">
                   <span className="text-accent-foreground font-bold text-xl">2</span>
                 </div>
@@ -132,9 +147,9 @@ const Home = () => {
                 <p className="text-muted-foreground text-sm">
                   We code for performance, scalability, and long-term ease.
                 </p>
-              </div>
+              </Reveal>
 
-              <div className="text-center">
+              <Reveal className="text-center" direction="up" delay={180}>
                 <div className="mb-4 mx-auto w-12 h-12 rounded-full gradient-accent flex items-center justify-center">
                   <span className="text-accent-foreground font-bold text-xl">3</span>
                 </div>
@@ -142,14 +157,14 @@ const Home = () => {
                 <p className="text-muted-foreground text-sm">
                   Continuous support ensures your systems stay reliable, fast, and aligned with your goals.
                 </p>
-              </div>
+              </Reveal>
             </div>
 
-            <div className="text-center p-8 bg-card rounded-lg border border-border">
+            <Reveal className="text-center p-8 bg-card rounded-lg border border-border" direction="up" distance={20}>
               <p className="text-xl italic text-muted-foreground">
                 "We don't just build digital experiences — we maintain the connections that keep them alive."
               </p>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -157,27 +172,29 @@ const Home = () => {
       {/* Process Section */}
       <section className="py-20 md:py-32 bg-card">
         <div className="container mx-auto px-6">
-          <div className="text-center mb-16">
+          <Reveal className="text-center mb-16" direction="up">
             <h2 className="mb-4">Our Process, Your Peace of Mind</h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
               A clear path from vision to execution.
             </p>
-          </div>
+          </Reveal>
 
           <div className="max-w-5xl mx-auto">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {process.map((item, index) => (
-                <div key={index} className="flex gap-6">
-                  <div className="flex-shrink-0">
-                    <div className="w-16 h-16 rounded-lg gradient-primary flex items-center justify-center">
-                      <span className="text-2xl font-bold text-primary-foreground">{item.step}</span>
+                <Reveal key={index} delay={index * 90} direction="up">
+                  <div className="flex gap-6">
+                    <div className="flex-shrink-0">
+                      <div className="w-16 h-16 rounded-lg gradient-primary flex items-center justify-center">
+                        <span className="text-2xl font-bold text-primary-foreground">{item.step}</span>
+                      </div>
+                    </div>
+                    <div>
+                      <h4 className="font-semibold mb-2">{item.title}</h4>
+                      <p className="text-muted-foreground">{item.description}</p>
                     </div>
                   </div>
-                  <div>
-                    <h4 className="font-semibold mb-2">{item.title}</h4>
-                    <p className="text-muted-foreground">{item.description}</p>
-                  </div>
-                </div>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -187,16 +204,16 @@ const Home = () => {
       {/* CTA Section */}
       <section id="contact" className="py-20 md:py-32">
         <div className="container mx-auto px-6">
-          <div className="max-w-3xl mx-auto text-center">
+          <Reveal className="max-w-3xl mx-auto text-center" direction="up" distance={18}>
             <h2 className="mb-6">Ready to Connect Your Vision?</h2>
             <p className="text-xl text-muted-foreground mb-10">
               Let's build something that lasts.
             </p>
-            <Button variant="hero" size="xl" asChild>
-              <Link to="/#contact">
-                Start a Project <ArrowRight className="ml-2 h-5 w-5" />
-              </Link>
-            </Button>
+          </Reveal>
+          <div className="max-w-2xl mx-auto">
+            <Reveal direction="up" delay={120}>
+              <ContactForm />
+            </Reveal>
           </div>
         </div>
       </section>

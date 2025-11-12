@@ -4,6 +4,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight, Palette, Layers, Globe, Workflow, Server, BarChart } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import ContactForm from "@/components/ContactForm";
+import Aurora from "@/components/Aurora";
 
 const Services = () => {
   const designServices = [
@@ -24,18 +26,25 @@ const Services = () => {
     { icon: BarChart, title: "System Monitoring & Process Optimization", description: "Continuous improvement for peak performance" },
   ];
 
+  const scrollToContact = () => {
+    const contactSection = document.getElementById("contact");
+    if (contactSection) {
+      contactSection.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
 
       {/* Hero Section */}
       <section className="relative pt-32 pb-20 md:pt-40 md:pb-32 overflow-hidden">
-        <div className="absolute inset-0 gradient-hero opacity-5"></div>
+        <Aurora variant="services" intensity="bold" />
         <div className="container mx-auto px-6 relative">
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="mb-6">
               Solutions That Power
-              <span className="block gradient-accent bg-clip-text text-transparent">Digital Growth</span>
+              <span className="block gradient-accent bg-clip-text text-white">Digital Growth</span>
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto">
               Our services are designed to connect creativity with continuity. Each solution is backed by strong operational
@@ -136,16 +145,14 @@ const Services = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 md:py-32">
+      <section id="contact" className="py-20 md:py-32">
         <div className="container mx-auto px-6">
-          <div className="max-w-3xl mx-auto text-center">
+          <div className="max-w-3xl mx-auto text-center mb-12">
             <h2 className="mb-6">Build Smart. Operate Smooth.</h2>
             <p className="text-xl text-muted-foreground mb-10">Your digital ecosystem deserves both.</p>
-            <Button variant="hero" size="xl" asChild>
-              <Link to="/#contact">
-                Work With Us <ArrowRight className="ml-2 h-5 w-5" />
-              </Link>
-            </Button>
+          </div>
+          <div className="max-w-2xl mx-auto">
+            <ContactForm />
           </div>
         </div>
       </section>

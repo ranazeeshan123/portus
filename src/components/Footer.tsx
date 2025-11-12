@@ -8,7 +8,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="col-span-1 md:col-span-2">
             <Link to="/" className="inline-block mb-4">
-              <img src={logo} alt="Portus Nexus" className="h-12 w-auto" />
+              <img src={logo} alt="Portus Nexus" className="h-28 w-auto" />
             </Link>
             <p className="text-muted-foreground mb-4 max-w-md">
               Your gateway to seamless digital operations. Connecting design, development, and operational excellence.
@@ -31,6 +31,16 @@ const Footer = () => {
               <li>
                 <Link to="/about" className="text-muted-foreground hover:text-accent transition-smooth">
                   About
+                </Link>
+              </li>
+              <li>
+                <Link to="/terms" className="text-muted-foreground hover:text-accent transition-smooth">
+                  Terms & Conditions
+                </Link>
+              </li>
+              <li>
+                <Link to="/privacy" className="text-muted-foreground hover:text-accent transition-smooth">
+                  Privacy Policy
                 </Link>
               </li>
             </ul>
